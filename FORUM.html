@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форум г. Южный - Категории Фракций</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font for a more modern look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Light grey background */
+            color: #333;
+        }
+        /* Style for the application forms */
+        .application-form h3 {
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #4a5568; /* Gray-700 */
+        }
+        .application-form p {
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+        .application-form ul {
+            list-style: disc;
+            margin-left: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .application-form li {
+            margin-bottom: 0.5rem;
+        }
+        .application-form input[type="text"], .application-form textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #cbd5e0; /* Gray-300 */
+            border-radius: 0.375rem; /* rounded-md */
+            margin-top: 0.25rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 lg:p-8 bg-gradient-to-br from-blue-100 to-indigo-100 min-h-screen flex items-start justify-center">
+    <div class="container mx-auto max-w-4xl bg-white shadow-xl rounded-xl p-6 md:p-8 lg:p-10">
+        <!-- Forum Header -->
+        <header class="text-center mb-10 pb-4 border-b-2 border-indigo-200">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-indigo-800 mb-2 leading-tight">Форум г. Южный</h1>
+            <p class="text-lg md:text-xl text-gray-600">Официальные разделы для фракций</p>
+        </header>
+
+        <!-- Faction Categories Grid (Initially visible) -->
+        <div id="factions-grid">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Правительство (ПУ) Category -->
+                <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+                    <h2 class="text-2xl font-semibold text-blue-800 mb-3">Правительство (ПУ)</h2>
+                    <p class="text-gray-700 mb-4 text-base leading-relaxed">
+                        Раздел для граждан, желающих вступить на государственную службу в Правительство г. Южный. Здесь вы найдете информацию о вакансиях, требованиях и формах подачи заявлений.
+                    </p>
+                    <button onclick="showFactionApplication('app-pu')" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-300">
+                        Перейти к заявлениям
+                    </button>
+                </div>
+
+                <!-- Министерство Внутренних Дел (МВД) Category -->
+                <div class="bg-gradient-to-r from-red-50 to-red-100 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+                    <h2 class="text-2xl font-semibold text-red-800 mb-3">Министерство Внутренних Дел (МВД)</h2>
+                    <p class="text-gray-700 mb-4 text-base leading-relaxed">
+                        Официальный раздел для кандидатов, желающих присоединиться к рядам правоохранительных органов г. Южный. Информация о призыве, требованиях к кандидатам и шаблоны для заполнения.
+                    </p>
+                    <button onclick="showFactionApplication('app-mvd')" class="inline-block bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-300">
+                        Перейти к заявлениям
+                    </button>
+                </div>
+
+                <!-- Министерство Чрезвычайных Ситуаций (МЧС) Category -->
+                <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+                    <h2 class="text-2xl font-semibold text-yellow-800 mb-3">Министерство Чрезвычайных Ситуаций (МЧС)</h2>
+                    <p class="text-gray-700 mb-4 text-base leading-relaxed">
+                        Раздел для тех, кто готов помогать гражданам в экстренных ситуациях. Здесь вы найдете всю необходимую информацию для вступления в ряды спасателей и пожарных.
+                    </p>
+                    <button onclick="showFactionApplication('app-mchs')" class="inline-block bg-yellow-600 hover:bg-yellow-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-300">
+                        Перейти к заявлениям
+                    </button>
+                </div>
+
+                <!-- Министерство Здравоохранения (МЗ) Category -->
+                <div class="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+                    <h2 class="text-2xl font-semibold text-green-800 mb-3">Министерство Здравоохранения (МЗ)</h2>
+                    <p class="text-gray-700 mb-4 text-base leading-relaxed">
+                        Информация для желающих стать частью медицинской команды г. Южный. Узнайте о правилах приема на работу, требованиях к квалификации и доступных вакансиях в больницах.
+                    </p>
+                    <button onclick="showFactionApplication('app-mz')" class="inline-block bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-300">
+                        Перейти к заявлениям
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application Forms Container (Initially hidden) -->
+        <div id="application-forms" class="hidden mt-8 p-6 bg-white rounded-lg shadow-md">
+            <!-- Back Button -->
+            <button onclick="showCategories()" class="bg-gray-500 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-md transition-colors duration-300 mb-6">
+                &larr; Назад к категориям
+            </button>
+
+            <!-- Правительство (ПУ) Application Form -->
+            <div id="app-pu" class="application-form hidden">
+                <h2 class="text-3xl font-bold text-blue-800 mb-4">Заявление на поступление в Правительство г. Южный</h2>
+                <hr class="mb-4 border-blue-200">
+                <p class="text-gray-600 mb-4">
+                    **Руководителю Аппарата Правительства г. Южный**<br>
+                    **От:** [Ваше Имя Фамилия]<br>
+                    **Проживающего по адресу:** [Пример: ул. Солнечная, д. 5, кв. 12]<br>
+                    **Контактный телефон:** [Пример: 555-01-34]<br>
+                    **Электронная почта:** [Пример: ivanov.gov@email.com]
+                </p>
+                <h3 class="text-xl">ЗАЯВЛЕНИЕ</h3>
+                <p>
+                    Я, [Ваше Имя Фамилия], дата рождения [ДД.ММ.ГГГГ], паспортные данные: серия [Например, ВН], номер [Например, 654321], выдан [Например, ГУ МВД г. Южный, ДД.ММ.ГГГГ], настоящим прошу рассмотреть мою кандидатуру для приема на государственную службу в Правительство г. Южный. Ознакомлен(а) с Уставом Правительства и должностными обязанностями.
+                </p>
+
+                <h3 class="text-xl">Сведения о кандидате:</h3>
+                <ul>
+                    <li>**Дата и место рождения:** <input type="text" placeholder="ДД.ММ.ГГГГ, г. Южный"></li>
+                    <li>**Гражданство:** <input type="text" placeholder="Гражданин Республики"></li>
+                    <li>**Образование:** <input type="text" placeholder="Высшее экономическое/юридическое"></li>
+                    <li>**Семейное положение:** <input type="text" placeholder="Холост/Женат/Замужем"></li>
+                    <li>**Опыт работы (если имеется, подробно):** <textarea placeholder="Опишите предыдущие места работы, занимаемые должности, основные обязанности и достижения."></textarea></li>
+                    <li>**Наличие судимостей / привлечение к административной ответственности:** <input type="text" placeholder="Нет / Да (указать)"></li>
+                    <li>**Ваши личностные качества, способствующие работе в Правительстве:** <textarea placeholder="Например: ответственность, аналитический склад ума, коммуникабельность, умение работать с документами, стрессоустойчивость."></textarea></li>
+                    <li>**Почему Вы выбрали Правительство?** <textarea placeholder="Расскажите о своей мотивации и стремлении служить на благо города."></textarea></li>
+                </ul>
+
+                <h3 class="text-xl">Приложения (для проверки на форуме):</h3>
+                <ul>
+                    <li>Копия паспорта (скриншот /stats с /time и /pass в игре)</li>
+                    <li>Копия трудовой книжки (скриншот /mytk или аналога в игре, если имеется)</li>
+                    <li>Скриншот статистики игрового аккаунта (/stats с /time)</li>
+                    <li>Ссылка на профиль в социальной сети ВКонтакте: <input type="text" placeholder="Ваша ссылка"></li>
+                </ul>
+                <p class="mt-4 text-gray-700">
+                    Подтверждаю, что вся предоставленная информация является достоверной и полной. Даю согласие на ее проверку.
+                </p>
+                <p class="mt-2 text-right">
+                    **Дата:** [ДД.ММ.ГГГГ]<br>
+                    **Подпись:** [Ваша игровая подпись/имя]
+                </p>
+            </div>
+
+            <!-- Министерство Внутренних Дел (МВД) Application Form -->
+            <div id="app-mvd" class="application-form hidden">
+                <h2 class="text-3xl font-bold text-red-800 mb-4">Заявление на поступление на службу в Министерство Внутренних Дел г. Южный</h2>
+                <hr class="mb-4 border-red-200">
+                <p class="text-gray-600 mb-4">
+                    **Начальнику Управления Министерства Внутренних Дел г. Южный**<br>
+                    **От:** [Ваше Имя Фамилия]<br>
+                    **Проживающего по адресу:** [Пример: ул. Центральная, д. 15, кв. 7]<br>
+                    **Контактный телефон:** [Пример: 555-01-23]<br>
+                    **Электронная почта:** [Пример: ivanov.mvd@email.com]
+                </p>
+                <h3 class="text-xl">ЗАЯВЛЕНИЕ</h3>
+                <p>
+                    Я, [Ваше Имя Фамилия], дата рождения [ДД.ММ.ГГГГ], паспортные данные: серия [Например, ВН], номер [Например, 123456], выдан [Например, ОВД г. Южный, ДД.ММ.ГГГГ], настоящим подаю заявление о приеме меня на службу в органы Министерства Внутренних Дел г. Южный. Ознакомлен(а) с требованиями, предъявляемыми к кандидатам на службу в МВД, а также с Уставом Министерства.
+                </p>
+
+                <h3 class="text-xl">Сведения о себе:</h3>
+                <ul>
+                    <li>**Дата и место рождения:** <input type="text" placeholder="ДД.ММ.ГГГГ, г. Южный"></li>
+                    <li>**Гражданство:** <input type="text" placeholder="Гражданин Республики"></li>
+                    <li>**Образование:** <input type="text" placeholder="Среднее полное / Высшее юридическое"></li>
+                    <li>**Семейное положение:** <input type="text" placeholder="Холост/Женат/Замужем"></li>
+                    <li>**Наличие судимостей (в том числе погашенных) / привлечение к административной ответственности:** <input type="text" placeholder="Нет / Да (указать подробно)"></li>
+                    <li>**Наличие медицинских противопоказаний для несения службы:** <input type="text" placeholder="Нет / Да (указать)"></li>
+                    <li>**Отношение к воинской обязанности:** <input type="text" placeholder="Военнообязанный / Отслужил в ВС (указать)"></li>
+                    <li>**Наличие водительского удостоверения:** <input type="text" placeholder="Да (категория А, В, С) / Нет"></li>
+                    <li>**Профессиональные навыки и опыт (если есть):** <textarea placeholder="Владение огнестрельным оружием, знание Уголовного/Административного Кодекса, навыки задержания, опыт в иных силовых структурах."></textarea></li>
+                    <li>**Почему Вы считаете себя достойным кандидатом для службы в МВД г. Южный?** <textarea placeholder="Ваша мотивация, личностные качества (дисциплинированность, честность, отвага), готовность к трудностям."></textarea></li>
+                </ul>
+
+                <h3 class="text-xl">Приложения (для проверки на форуме):</h3>
+                <ul>
+                    <li>Копия паспорта (скриншот /stats с /time и /pass в игре)</li>
+                    <li>Копия медицинской книжки (скриншот /med в игре)</li>
+                    <li>Копия водительского удостоверения (скриншот /lic в игре)</li>
+                    <li>Скриншот статистики игрового аккаунта (/stats с /time)</li>
+                    <li>Ссылка на профиль в социальной сети ВКонтакте: <input type="text" placeholder="Ваша ссылка"></li>
+                </ul>
+                <p class="mt-4 text-gray-700">
+                    Подтверждаю, что все представленные в данном заявлении сведения являются полными, достоверными и соответствуют действительности. Даю свое согласие на проверку предоставленной информации, в том числе через запросы в соответствующие инстанции и проведение собеседований, а также на прохождение всех необходимых проверочных мероприятий, включая тест на полиграфе (детекторе лжи), если таковое потребуется.
+                </p>
+                <p class="mt-2 text-right">
+                    **Дата:** [ДД.ММ.ГГГГ]<br>
+                    **Подпись:** [Ваша игровая подпись/имя]
+                </p>
+            </div>
+
+            <!-- Министерство Чрезвычайных Ситуаций (МЧС) Application Form -->
+            <div id="app-mchs" class="application-form hidden">
+                <h2 class="text-3xl font-bold text-yellow-800 mb-4">Заявление на поступление на службу в Министерство Чрезвычайных Ситуаций г. Южный</h2>
+                <hr class="mb-4 border-yellow-200">
+                <p class="text-gray-600 mb-4">
+                    **Начальнику ГУ МЧС г. Южный**<br>
+                    **От:** [Ваше Имя Фамилия]<br>
+                    **Проживающего по адресу:** [Пример: ул. Речная, д. 8, кв. 3]<br>
+                    **Контактный телефон:** [Пример: 555-01-45]<br>
+                    **Электронная почта:** [Пример: ivanov.mchs@email.com]
+                </p>
+                <h3 class="text-xl">ЗАЯВЛЕНИЕ</h3>
+                <p>
+                    Я, [Ваше Имя Фамилия], дата рождения [ДД.ММ.ГГГГ], паспортные данные: серия [Например, ВН], номер [Например, 987654], выдан [Например, ОВД г. Южный, ДД.ММ.ГГГГ], настоящим подаю заявление о приеме меня на службу в органы Министерства Чрезвычайных Ситуаций г. Южный. Ознакомлен(а) с Уставом МЧС и требованиями к кандидатам.
+                </p>
+
+                <h3 class="text-xl">Сведения о себе:</h3>
+                <ul>
+                    <li>**Дата и место рождения:** <input type="text" placeholder="ДД.ММ.ГГГГ, г. Южный"></li>
+                    <li>**Гражданство:** <input type="text" placeholder="Гражданин Республики"></li>
+                    <li>**Образование:** <input type="text" placeholder="Среднее полное / Среднее специальное (мед/тех)"></li>
+                    <li>**Семейное положение:** <input type="text" placeholder="Холост/Женат/Замужем"></li>
+                    <li>**Наличие судимостей / привлечение к административной ответственности:** <input type="text" placeholder="Нет / Да (указать)"></li>
+                    <li>**Наличие медицинских противопоказаний для несения службы:** <input type="text" placeholder="Нет / Да (указать)"></li>
+                    <li>**Наличие водительского удостоверения:** <input type="text" placeholder="Да (категория В, С) / Нет"></li>
+                    <li>**Опыт работы / навыки (если есть):** <textarea placeholder="Опыт в медицине, спасательных работах, пожаротушении, знание оказания первой помощи, навыки работы с инструментом."></textarea></li>
+                    <li>**Ваши действия в экстремальной ситуации (пример):** <textarea placeholder="Опишите гипотетическую ситуацию и ваши действия для ее разрешения."></textarea></li>
+                    <li>**Почему Вы хотите служить в МЧС?** <textarea placeholder="Мотивация, готовность к риску, стремление помогать людям в беде."></textarea></li>
+                </ul>
+
+                <h3 class="text-xl">Приложения (для проверки на форуме):</h3>
+                <ul>
+                    <li>Копия паспорта (скриншот /stats с /time и /pass в игре)</li>
+                    <li>Копия медицинской книжки (скриншот /med в игре)</li>
+                    <li>Копия водительского удостоверения (скриншот /lic в игре)</li>
+                    <li>Скриншот статистики игрового аккаунта (/stats с /time)</li>
+                    <li>Ссылка на профиль в социальной сети ВКонтакте: <input type="text" placeholder="Ваша ссылка"></li>
+                </ul>
+                <p class="mt-4 text-gray-700">
+                    Подтверждаю, что вся предоставленная информация является достоверной. Даю согласие на ее проверку и прохождение всех необходимых мероприятий.
+                </p>
+                <p class="mt-2 text-right">
+                    **Дата:** [ДД.ММ.ГГГГ]<br>
+                    **Подпись:** [Ваша игровая подпись/имя]
+                </p>
+            </div>
+
+            <!-- Министерство Здравоохранения (МЗ) Application Form -->
+            <div id="app-mz" class="application-form hidden">
+                <h2 class="text-3xl font-bold text-green-800 mb-4">Заявление на поступление на службу в Министерство Здравоохранения г. Южный</h2>
+                <hr class="mb-4 border-green-200">
+                <p class="text-gray-600 mb-4">
+                    **Главному врачу Центральной Городской Больницы г. Южный**<br>
+                    **От:** [Ваше Имя Фамилия]<br>
+                    **Проживающего по адресу:** [Пример: ул. Лечебная, д. 2, кв. 1]<br>
+                    **Контактный телефон:** [Пример: 555-01-56]<br>
+                    **Электронная почта:** [Пример: ivanov.mz@email.com]
+                </p>
+                <h3 class="text-xl">ЗАЯВЛЕНИЕ</h3>
+                <p>
+                    Я, [Ваше Имя Фамилия], дата рождения [ДД.ММ.ГГГГ], паспортные данные: серия [Например, ВН], номер [Например, 112233], выдан [Например, ОВД г. Южный, ДД.ММ.ГГГГ], настоящим подаю заявление о приеме меня на работу в Министерство Здравоохранения г. Южный. Ознакомлен(а) с Уставом МЗ и требованиями к медицинскому персоналу.
+                </p>
+
+                <h3 class="text-xl">Сведения о кандидате:</h3>
+                <ul>
+                    <li>**Дата и место рождения:** <input type="text" placeholder="ДД.ММ.ГГГГ, г. Южный"></li>
+                    <li>**Гражданство:** <input type="text" placeholder="Гражданин Республики"></li>
+                    <li>**Образование:** <input type="text" placeholder="Высшее медицинское (специальность) / Среднее медицинское (специальность)"></li>
+                    <li>**Семейное положение:** <input type="text" placeholder="Холост/Женат/Замужем"></li>
+                    <li>**Наличие судимостей / привлечение к административной ответственности:** <input type="text" placeholder="Нет / Да (указать)"></li>
+                    <li>**Наличие медицинских противопоказаний для работы:** <input type="text" placeholder="Нет / Да (указать)"></li>
+                    <li>**Опыт работы в сфере здравоохранения (если есть):** <textarea placeholder="Подробно опишите опыт работы, занимаемые должности, основные обязанности, стаж."></textarea></li>
+                    <li>**Наличие медицинских лицензий / сертификатов (если применимо):** <input type="text" placeholder="Да (указать) / Нет"></li>
+                    <li>**Почему Вы хотите работать в Министерстве Здравоохранения?** <textarea placeholder="Ваша мотивация, стремление помогать людям, профессиональные цели."></textarea></li>
+                </ul>
+
+                <h3 class="text-xl">Приложения (для проверки на форуме):</h3>
+                <ul>
+                    <li>Копия паспорта (скриншот /stats с /time и /pass в игре)</li>
+                    <li>Копия медицинской книжки (скриншот /med в игре)</li>
+                    <li>Копия документов об образовании (скриншот /pass, /lic или аналога в игре)</li>
+                    <li>Скриншот статистики игрового аккаунта (/stats с /time)</li>
+                    <li>Ссылка на профиль в социальной сети ВКонтакте: <input type="text" placeholder="Ваша ссылка"></li>
+                </ul>
+                <p class="mt-4 text-gray-700">
+                    Подтверждаю, что вся предоставленная информация является достоверной. Даю согласие на ее проверку и прохождение всех необходимых мероприятий.
+                </p>
+                <p class="mt-2 text-right">
+                    **Дата:** [ДД.ММ.ГГГГ]<br>
+                    **Подпись:** [Ваша игровая подпись/имя]
+                </p>
+            </div>
+        </div>
+
+        <!-- Forum Footer (Optional) -->
+        <footer class="text-center mt-10 pt-4 border-t-2 border-indigo-200 text-gray-500 text-sm">
+            &copy; 2025 Форум г. Южный. Все права защищены.
+        </footer>
+    </div>
+
+    <script>
+        // Get references to the main content containers
+        const factionsGrid = document.getElementById('factions-grid');
+        const applicationFormsContainer = document.getElementById('application-forms');
+
+        // Get references to individual application forms
+        const appPu = document.getElementById('app-pu');
+        const appMvd = document.getElementById('app-mvd');
+        const appMchs = document.getElementById('app-mchs');
+        const appMz = document.getElementById('app-mz');
+
+        // Function to show a specific faction's application form
+        function showFactionApplication(factionId) {
+            // Hide the main categories grid
+            factionsGrid.classList.add('hidden');
+            // Show the application forms container
+            applicationFormsContainer.classList.remove('hidden');
+
+            // Hide all application forms first
+            appPu.classList.add('hidden');
+            appMvd.classList.add('hidden');
+            appMchs.classList.add('hidden');
+            appMz.classList.add('hidden');
+
+            // Show the requested application form
+            document.getElementById(factionId).classList.remove('hidden');
+
+            // Scroll to the top of the application form for better UX
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Function to show the main categories grid
+        function showCategories() {
+            // Show the main categories grid
+            factionsGrid.classList.remove('hidden');
+            // Hide the application forms container
+            applicationFormsContainer.classList.add('hidden');
+
+            // Hide all specific application forms
+            appPu.classList.add('hidden');
+            appMvd.classList.add('hidden');
+            appMchs.classList.add('hidden');
+            appMz.classList.add('hidden');
+
+            // Scroll to the top of the page
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
